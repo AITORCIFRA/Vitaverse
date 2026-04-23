@@ -1,0 +1,193 @@
+{
+  "project_name": "VIDA",
+  "theme": "Dark Cinematic (Archetype 5: Jewel & Luxury meets Organic Moody)",
+  "vibe": "Deeply emotional storytelling, literary fiction, intimate, nostalgic, cinematic. Not a standard SaaS or cartoonish game.",
+  "color_palette": {
+    "background_primary": "#080706",
+    "surface_card": "#161412",
+    "surface_elevated": "#1E1C1A",
+    "border_subtle": "rgba(235, 229, 217, 0.08)",
+    "border_accent": "rgba(201, 168, 115, 0.2)",
+    "text_primary": "#EBE5D9",
+    "text_secondary": "#9E988E",
+    "accent_primary": "#C9A873",
+    "accent_primary_text": "#080706",
+    "accent_danger": "#8C2A2F",
+    "accent_success": "#4A6B53",
+    "transparent_overlay": "rgba(8, 7, 6, 0.85)"
+  },
+  "typography": {
+    "global_rules": "Use Expo Google Fonts. Use Playfair Display for emotion, narrative, and chapters. Use IBM Plex Sans for UI clarity and stats.",
+    "fonts": {
+      "heading": "PlayfairDisplay_600SemiBold",
+      "heading_italic": "PlayfairDisplay_600SemiBold_Italic",
+      "body": "IBMPlexSans_400Regular",
+      "body_medium": "IBMPlexSans_500Medium"
+    },
+    "scale": {
+      "h1_chapter": {
+        "fontSize": 42,
+        "lineHeight": 48,
+        "fontFamily": "PlayfairDisplay_600SemiBold",
+        "letterSpacing": -0.5
+      },
+      "h2_event": {
+        "fontSize": 24,
+        "lineHeight": 32,
+        "fontFamily": "PlayfairDisplay_600SemiBold"
+      },
+      "body_narrative": {
+        "fontSize": 16,
+        "lineHeight": 26,
+        "fontFamily": "IBMPlexSans_400Regular",
+        "color": "#EBE5D9"
+      },
+      "ui_label": {
+        "fontSize": 12,
+        "textTransform": "uppercase",
+        "letterSpacing": 1.5,
+        "fontFamily": "IBMPlexSans_500Medium",
+        "color": "#9E988E"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing. The interface is a canvas. Do not cram text.",
+    "container_padding": 24,
+    "card_padding": 20,
+    "element_gap": 16,
+    "section_gap": 48,
+    "border_radius": {
+      "sm": 4,
+      "md": 8,
+      "lg": 16,
+      "pill": 100
+    }
+  },
+  "components": {
+    "main_timeline_scroll": {
+      "description": "A scrollable list of life events acting as a beautiful journal. Connect cards with a subtle left-aligned vertical line (the lifeline).",
+      "style": "Vertical FlatList with contentContainerStyle padding 24."
+    },
+    "timeline_event_card": {
+      "background": "#161412",
+      "borderWidth": 1,
+      "borderColor": "rgba(235, 229, 217, 0.08)",
+      "borderRadius": 8,
+      "padding": 20,
+      "layout": "Show the 'Year/Age' as an overline (ui_label), followed by the event title (h2_event), and narrative text. Align left. Add a 2px left border strip matching the event's emotion (Gold for milestone, Sage for good, Crimson for trauma)."
+    },
+    "decision_card": {
+      "background": "#1E1C1A",
+      "borderWidth": 1,
+      "borderColor": "rgba(201, 168, 115, 0.3)",
+      "borderRadius": 12,
+      "padding": 24,
+      "description": "Appears inline in the timeline when an action is required. The timeline stops here until a choice is made.",
+      "button_style": {
+        "backgroundColor": "transparent",
+        "borderWidth": 1,
+        "borderColor": "rgba(235, 229, 217, 0.2)",
+        "borderRadius": 100,
+        "paddingVertical": 14,
+        "paddingHorizontal": 20,
+        "marginTop": 12
+      }
+    },
+    "age_up_button": {
+      "position": "Absolute, bottom center. High prominence.",
+      "style": {
+        "backgroundColor": "#C9A873",
+        "width": "90%",
+        "height": 56,
+        "borderRadius": 28,
+        "justifyContent": "center",
+        "alignItems": "center",
+        "shadowColor": "#C9A873",
+        "shadowOffset": { "width": 0, "height": 4 },
+        "shadowOpacity": 0.2,
+        "shadowRadius": 12
+      },
+      "text_style": {
+        "color": "#080706",
+        "fontFamily": "IBMPlexSans_500Medium",
+        "fontSize": 16,
+        "textTransform": "uppercase",
+        "letterSpacing": 2
+      }
+    },
+    "stats_dashboard": {
+      "description": "Minimalist geometric representation. Not chunky green/red bars.",
+      "progress_bar": {
+        "height": 2,
+        "backgroundColor": "rgba(235, 229, 217, 0.1)",
+        "fillColor": "#C9A873"
+      }
+    },
+    "relationship_avatar": {
+      "style": {
+        "width": 56,
+        "height": 56,
+        "borderRadius": 28,
+        "backgroundColor": "#1E1C1A",
+        "borderWidth": 2,
+        "borderColor": "#C9A873",
+        "justifyContent": "center",
+        "alignItems": "center"
+      },
+      "indicator": "Use a thin circular ring (SVG or border) around the avatar to show affinity level."
+    },
+    "life_stage_transition": {
+      "description": "Cinematic chapter breaks overlay. Use a full-screen ImageBackground with a dark gradient overlay.",
+      "text_layout": "Center aligned. H1_chapter for the stage name (e.g., 'Adolescence'). Fade in slowly."
+    }
+  },
+  "motion": {
+    "library": "react-native-reanimated",
+    "timeline_entry": "FadeInUp.springify().mass(1).damping(20) for new cards added to the timeline.",
+    "decision_appearance": "FadeIn.duration(800) to give a cinematic pause.",
+    "age_up_press": "Scale down to 0.95 on press in, spring back on release.",
+    "chapter_transition": "Use a 2-second crossfade overlay for emotional weight."
+  },
+  "media": {
+    "images_by_category": {
+      "hero_background_abstract": [
+        {
+          "url": "https://static.prod-images.emergentagent.com/jobs/0741a323-097a-4c28-8b8c-1934b399ca71/images/54701c0c066ada09cdee4540991f10274ccfb727e029af69989adc210a681a89.png",
+          "description": "Cinematic abstract background, charcoal and muted gold"
+        },
+        {
+          "url": "https://images.pexels.com/photos/9665193/pexels-photo-9665193.jpeg",
+          "description": "Mystical black texture with floating dust particles"
+        }
+      ],
+      "transitions": [
+        {
+          "stage": "adolescence",
+          "url": "https://static.prod-images.emergentagent.com/jobs/0741a323-097a-4c28-8b8c-1934b399ca71/images/01245b3f5f01c7e515c042ec54c49ec42645a6817c80c651f4bf346c2879f81d.png",
+          "description": "Silhouette looking into mysterious glowing forest"
+        },
+        {
+          "stage": "old_age_legacy",
+          "url": "https://static.prod-images.emergentagent.com/jobs/0741a323-097a-4c28-8b8c-1934b399ca71/images/13479146c6c3ddf0e5af8da57a1f8bec29603edd9843d3839b12d6538c552d69.png",
+          "description": "Antique pocket watch, dramatic chiaroscuro lighting"
+        }
+      ]
+    },
+    "icons": {
+      "library": "lucide-react-native",
+      "style": "Stroke width 1.5, color #9E988E. Minimalist usage."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build this as a React Native Expo application using Expo Router.",
+    "Ensure all interactive elements and key text containers have a testID prop in React Native (e.g. testID='age-up-button').",
+    "Never use plain white or solid black; stick to the warm tinted palette for a filmic, nostalgic look.",
+    "DO NOT use standard Expo/React Native default shadow props (elevation). Use custom soft border lines to separate dark elements. Shadows get muddy on deep backgrounds.",
+    "For the timeline, use a SectionList or FlatList. Treat it like a continuous chat or journal that auto-scrolls to the bottom when a new year happens.",
+    "Use react-native-reanimated for all animations. The app must feel like a breathing, cinematic experience.",
+    "Do not use generic UI card styles. Keep paddings generous, text leading loose, and contrast elegant.",
+    "Include expo-linear-gradient for smooth fades at the top and bottom of the timeline scroll view.",
+    "Only use the images provided in this JSON. Do not use placeholder services like via.placeholder.com."
+  ]
+}
