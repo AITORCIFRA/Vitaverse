@@ -38,7 +38,7 @@ export default function Index() {
         <ScrollView contentContainerStyle={styles.container}>
           <Animated.View entering={FadeIn.duration(1200)} style={styles.heroBlock}>
             <Text style={styles.overline} testID="title-overline">Un simulador cinematográfico</Text>
-            <Text style={styles.title} testID="app-title">VIDA</Text>
+            <Text style={styles.title} testID="app-title">Vitaverse</Text>
             <View style={styles.divider} />
             <Text style={styles.subtitle}>
               Desde el primer llanto hasta la última palabra. Cada decisión te cambia. Cada año te marca. Nada se repite.
@@ -96,10 +96,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: theme.font.heading,
-    fontSize: 92,
-    lineHeight: 96,
+    fontSize: 64,
+    lineHeight: 68,
     color: theme.colors.textPrimary,
-    letterSpacing: -2,
+    letterSpacing: -1.5,
   },
   divider: { width: 48, height: 1, backgroundColor: theme.colors.accent, marginVertical: 28, opacity: 0.6 },
   subtitle: {

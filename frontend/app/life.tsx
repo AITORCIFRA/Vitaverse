@@ -6,7 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Animated, { FadeInUp, FadeIn, FadeInDown } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
-import { theme, api, Life, LifeEvent } from "../src/theme";
+import { theme, api, Life, LifeEvent, ActionItem } from "../src/theme";
 
 const EMOTION_COLOR = (e: string) => {
   if (e === "milestone") return theme.emotion.milestone;
@@ -75,6 +75,9 @@ export default function LifeScreen() {
   const [acting, setActing] = useState(false);
   const [showStats, setShowStats] = useState(false);
   const [showCharacter, setShowCharacter] = useState(false);
+  const [showActions, setShowActions] = useState(false);
+  const [actions, setActions] = useState<ActionItem[]>([]);
+  const [actionsLoading, setActionsLoading] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
 
   const load = useCallback(async () => {
@@ -120,6 +123,38 @@ export default function LifeScreen() {
       setLife(updated);
     } catch (e: any) {
       console.warn(e);
+    } finally {
+      setActing(false);
+    }
+  };
+
+  const openActions = async () => {
+    if (!life) return;
+    setShowActions(true);
+    setActionsLoading(true);
+    try {
+      const { actions: a } = await api.getActions(life.id);
+      setActions(a);
+    } catch (e) { console.warn(e); }
+    finally { setActionsLoading(false); }
+  };
+
+  const runAction = async (actionId: string) => {
+    if (!life || acting) return;
+    setActing(true);
+    try {
+      const updated = await api.doAction(life.id, actionId);
+      setLife(updated);
+      // refresh actions
+      const { actions: a } = await api.getActions(life.id);
+      setActions(a);
+    } catch (e: any) {
+      const msg = (e?.message || "").toLowerCase();
+      if (msg.includes("suficiente este año")) {
+        alert("Ya has hecho 4 acciones este año. Avanza el año.");
+      } else {
+        console.warn(e);
+      }
     } finally {
       setActing(false);
     }
@@ -214,19 +249,30 @@ export default function LifeScreen() {
 
       {life.alive && !pd && (
         <LinearGradient colors={["transparent", theme.colors.bg]} style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
-          <TouchableOpacity
-            testID="age-up-btn"
-            style={[styles.ageUpBtn, acting && { opacity: 0.6 }]}
-            onPress={ageUp}
-            disabled={acting}
-            activeOpacity={0.85}
-          >
-            {acting ? (
-              <ActivityIndicator color={theme.colors.accentInk} />
-            ) : (
-              <Text style={styles.ageUpTxt}>+1 año</Text>
-            )}
-          </TouchableOpacity>
+          <View style={styles.bottomRow}>
+            <TouchableOpacity
+              testID="actions-btn"
+              style={styles.actionsBtn}
+              onPress={openActions}
+              disabled={acting}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.actionsBtnTxt}>Acciones</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              testID="age-up-btn"
+              style={[styles.ageUpBtn, acting && { opacity: 0.6 }]}
+              onPress={ageUp}
+              disabled={acting}
+              activeOpacity={0.85}
+            >
+              {acting ? (
+                <ActivityIndicator color={theme.colors.accentInk} />
+              ) : (
+                <Text style={styles.ageUpTxt}>+1 año</Text>
+              )}
+            </TouchableOpacity>
+          </View>
         </LinearGradient>
       )}
 
@@ -341,8 +387,17 @@ const styles = StyleSheet.create({
     position: "absolute", left: 0, right: 0, bottom: 0, paddingTop: 48,
     paddingHorizontal: 24, alignItems: "center",
   },
+  bottomRow: { flexDirection: "row", gap: 10, width: "100%", maxWidth: 400 },
+  actionsBtn: {
+    flex: 1, height: 56, borderRadius: 28, borderWidth: 1, borderColor: theme.colors.borderAccent,
+    justifyContent: "center", alignItems: "center", backgroundColor: theme.colors.surface,
+  },
+  actionsBtnTxt: {
+    fontFamily: theme.font.bodyMedium, fontSize: 13, letterSpacing: 2,
+    textTransform: "uppercase", color: theme.colors.textPrimary,
+  },
   ageUpBtn: {
-    backgroundColor: theme.colors.accent, width: "100%", maxWidth: 400, height: 56, borderRadius: 28,
+    backgroundColor: theme.colors.accent, flex: 1, height: 56, borderRadius: 28,
     justifyContent: "center", alignItems: "center",
   },
   ageUpTxt: {
@@ -363,4 +418,19 @@ const styles = StyleSheet.create({
   charLine: { fontFamily: theme.font.body, color: theme.colors.textSecondary, fontSize: 14, lineHeight: 22, marginBottom: 4 },
   charLabel: { fontFamily: theme.font.bodyMedium, color: theme.colors.accent, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", marginBottom: 6, marginTop: 10 },
   dividerThin: { height: 1, backgroundColor: theme.colors.borderSubtle, marginVertical: 14 },
+  actionsBack: { flex: 1, backgroundColor: theme.colors.overlay, justifyContent: "flex-end" },
+  actionsSheet: {
+    backgroundColor: theme.colors.surface, borderTopLeftRadius: 20, borderTopRightRadius: 20,
+    padding: 24, borderWidth: 1, borderColor: theme.colors.borderSubtle, maxHeight: "85%",
+  },
+  actionsHeader: { marginBottom: 16 },
+  actionsSubtitle: { fontFamily: theme.font.body, color: theme.colors.textSecondary, fontSize: 12, marginTop: 4 },
+  actionItem: {
+    flexDirection: "row", alignItems: "center", paddingVertical: 12, paddingHorizontal: 14,
+    borderWidth: 1, borderColor: theme.colors.borderSubtle, borderRadius: 10, marginBottom: 8,
+    backgroundColor: theme.colors.surfaceElevated,
+  },
+  actionEmoji: { fontSize: 22, marginRight: 14 },
+  actionLabel: { fontFamily: theme.font.bodyMedium, color: theme.colors.textPrimary, fontSize: 15 },
+  actionCost: { fontFamily: theme.font.body, color: theme.colors.accent, fontSize: 12, marginTop: 2 },
 });

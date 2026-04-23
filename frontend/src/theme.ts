@@ -108,4 +108,20 @@ export const api = {
     handle(await fetch(`${API_URL}/life/${id}`, { method: "DELETE" })),
   share: async (id: string) =>
     handle(await fetch(`${API_URL}/life/${id}/share`)) as Promise<{ text: string }>,
+  getActions: async (id: string) =>
+    handle(await fetch(`${API_URL}/life/${id}/actions`)) as Promise<{ actions: ActionItem[] }>,
+  doAction: async (id: string, action_id: string) =>
+    handle(await fetch(`${API_URL}/life/${id}/action`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action_id }),
+    })) as Promise<Life>,
+};
+
+export type ActionItem = {
+  id: string;
+  categoria: string;
+  label: string;
+  emoji: string;
+  cost: number;
 };

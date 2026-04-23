@@ -32,19 +32,131 @@ api_router = APIRouter(prefix="/api")
 
 COUNTRIES = [
     {"pais": "México", "ciudad": "Ciudad de México", "cultura": "mestiza latinoamericana"},
+    {"pais": "México", "ciudad": "Guadalajara", "cultura": "tapatía"},
+    {"pais": "México", "ciudad": "Monterrey", "cultura": "regiomontana"},
     {"pais": "España", "ciudad": "Madrid", "cultura": "ibérica europea"},
+    {"pais": "España", "ciudad": "Barcelona", "cultura": "catalana"},
+    {"pais": "España", "ciudad": "Valencia", "cultura": "valenciana"},
     {"pais": "Argentina", "ciudad": "Buenos Aires", "cultura": "rioplatense"},
-    {"pais": "Colombia", "ciudad": "Medellín", "cultura": "paisa caribeña"},
-    {"pais": "Japón", "ciudad": "Kioto", "cultura": "tradicional japonesa"},
-    {"pais": "Francia", "ciudad": "Lyon", "cultura": "francesa provincial"},
-    {"pais": "Italia", "ciudad": "Nápoles", "cultura": "mediterránea italiana"},
-    {"pais": "Brasil", "ciudad": "Salvador", "cultura": "afrobrasileña"},
+    {"pais": "Argentina", "ciudad": "Córdoba", "cultura": "cordobesa"},
+    {"pais": "Colombia", "ciudad": "Bogotá", "cultura": "cachaca andina"},
+    {"pais": "Colombia", "ciudad": "Medellín", "cultura": "paisa"},
+    {"pais": "Colombia", "ciudad": "Cali", "cultura": "caleña caribeña"},
+    {"pais": "Chile", "ciudad": "Santiago", "cultura": "chilena"},
     {"pais": "Chile", "ciudad": "Valparaíso", "cultura": "costera chilena"},
+    {"pais": "Perú", "ciudad": "Lima", "cultura": "limeña"},
     {"pais": "Perú", "ciudad": "Cusco", "cultura": "andina quechua"},
+    {"pais": "Ecuador", "ciudad": "Quito", "cultura": "quiteña andina"},
+    {"pais": "Venezuela", "ciudad": "Caracas", "cultura": "caraqueña"},
+    {"pais": "Bolivia", "ciudad": "La Paz", "cultura": "altiplánica aymara"},
+    {"pais": "Paraguay", "ciudad": "Asunción", "cultura": "guaraní-española"},
+    {"pais": "Uruguay", "ciudad": "Montevideo", "cultura": "oriental del plata"},
+    {"pais": "Brasil", "ciudad": "São Paulo", "cultura": "paulista"},
+    {"pais": "Brasil", "ciudad": "Río de Janeiro", "cultura": "carioca"},
+    {"pais": "Brasil", "ciudad": "Salvador", "cultura": "afrobrasileña"},
+    {"pais": "Estados Unidos", "ciudad": "Nueva York", "cultura": "neoyorkina"},
+    {"pais": "Estados Unidos", "ciudad": "Los Ángeles", "cultura": "angelina"},
     {"pais": "Estados Unidos", "ciudad": "Nueva Orleans", "cultura": "sureña criolla"},
-    {"pais": "Marruecos", "ciudad": "Fez", "cultura": "magrebí árabe"},
-    {"pais": "India", "ciudad": "Jaipur", "cultura": "rajasthaní"},
+    {"pais": "Estados Unidos", "ciudad": "Chicago", "cultura": "midwest industrial"},
+    {"pais": "Canadá", "ciudad": "Toronto", "cultura": "anglocanadiense"},
+    {"pais": "Canadá", "ciudad": "Montreal", "cultura": "francocanadiense"},
+    {"pais": "Guatemala", "ciudad": "Ciudad de Guatemala", "cultura": "chapina maya"},
+    {"pais": "Honduras", "ciudad": "Tegucigalpa", "cultura": "catracha"},
+    {"pais": "El Salvador", "ciudad": "San Salvador", "cultura": "salvadoreña"},
+    {"pais": "Nicaragua", "ciudad": "Managua", "cultura": "nicaragüense"},
+    {"pais": "Costa Rica", "ciudad": "San José", "cultura": "tica"},
+    {"pais": "Panamá", "ciudad": "Ciudad de Panamá", "cultura": "canalera"},
+    {"pais": "Cuba", "ciudad": "La Habana", "cultura": "habanera caribeña"},
+    {"pais": "República Dominicana", "ciudad": "Santo Domingo", "cultura": "dominicana"},
+    {"pais": "Puerto Rico", "ciudad": "San Juan", "cultura": "boricua"},
+    {"pais": "Haití", "ciudad": "Puerto Príncipe", "cultura": "haitiana criolla"},
+    {"pais": "Jamaica", "ciudad": "Kingston", "cultura": "jamaicana rasta"},
+    {"pais": "Francia", "ciudad": "París", "cultura": "parisina"},
+    {"pais": "Francia", "ciudad": "Lyon", "cultura": "lionesa"},
+    {"pais": "Francia", "ciudad": "Marsella", "cultura": "mediterránea francesa"},
+    {"pais": "Italia", "ciudad": "Roma", "cultura": "romana"},
+    {"pais": "Italia", "ciudad": "Milán", "cultura": "milanesa lombarda"},
+    {"pais": "Italia", "ciudad": "Nápoles", "cultura": "napolitana"},
+    {"pais": "Italia", "ciudad": "Florencia", "cultura": "toscana"},
+    {"pais": "Portugal", "ciudad": "Lisboa", "cultura": "lisboeta"},
+    {"pais": "Portugal", "ciudad": "Oporto", "cultura": "portuense"},
+    {"pais": "Alemania", "ciudad": "Berlín", "cultura": "berlinesa"},
+    {"pais": "Alemania", "ciudad": "Múnich", "cultura": "bávara"},
+    {"pais": "Alemania", "ciudad": "Hamburgo", "cultura": "hanseática"},
+    {"pais": "Reino Unido", "ciudad": "Londres", "cultura": "londinense"},
+    {"pais": "Reino Unido", "ciudad": "Manchester", "cultura": "mancuniana"},
+    {"pais": "Reino Unido", "ciudad": "Edimburgo", "cultura": "escocesa"},
+    {"pais": "Irlanda", "ciudad": "Dublín", "cultura": "irlandesa"},
     {"pais": "Irlanda", "ciudad": "Galway", "cultura": "celta atlántica"},
+    {"pais": "Países Bajos", "ciudad": "Ámsterdam", "cultura": "neerlandesa"},
+    {"pais": "Bélgica", "ciudad": "Bruselas", "cultura": "belga"},
+    {"pais": "Suiza", "ciudad": "Zúrich", "cultura": "suizo-alemana"},
+    {"pais": "Suiza", "ciudad": "Ginebra", "cultura": "ginebrina francófona"},
+    {"pais": "Austria", "ciudad": "Viena", "cultura": "vienesa"},
+    {"pais": "Suecia", "ciudad": "Estocolmo", "cultura": "sueca"},
+    {"pais": "Noruega", "ciudad": "Oslo", "cultura": "noruega"},
+    {"pais": "Dinamarca", "ciudad": "Copenhague", "cultura": "danesa"},
+    {"pais": "Finlandia", "ciudad": "Helsinki", "cultura": "finlandesa"},
+    {"pais": "Islandia", "ciudad": "Reikiavik", "cultura": "islandesa nórdica"},
+    {"pais": "Polonia", "ciudad": "Varsovia", "cultura": "polaca"},
+    {"pais": "República Checa", "ciudad": "Praga", "cultura": "bohemia"},
+    {"pais": "Hungría", "ciudad": "Budapest", "cultura": "magiar"},
+    {"pais": "Rumanía", "ciudad": "Bucarest", "cultura": "rumana"},
+    {"pais": "Grecia", "ciudad": "Atenas", "cultura": "helénica"},
+    {"pais": "Turquía", "ciudad": "Estambul", "cultura": "turca"},
+    {"pais": "Rusia", "ciudad": "Moscú", "cultura": "rusa"},
+    {"pais": "Rusia", "ciudad": "San Petersburgo", "cultura": "petersburguesa"},
+    {"pais": "Ucrania", "ciudad": "Kiev", "cultura": "ucraniana"},
+    {"pais": "Serbia", "ciudad": "Belgrado", "cultura": "serbia"},
+    {"pais": "Croacia", "ciudad": "Zagreb", "cultura": "croata"},
+    {"pais": "Bulgaria", "ciudad": "Sofía", "cultura": "búlgara"},
+    {"pais": "Japón", "ciudad": "Tokio", "cultura": "tokiota"},
+    {"pais": "Japón", "ciudad": "Kioto", "cultura": "tradicional japonesa"},
+    {"pais": "Japón", "ciudad": "Osaka", "cultura": "osaka-kansai"},
+    {"pais": "Corea del Sur", "ciudad": "Seúl", "cultura": "coreana urbana"},
+    {"pais": "China", "ciudad": "Pekín", "cultura": "pequinesa"},
+    {"pais": "China", "ciudad": "Shanghái", "cultura": "shanghainesa"},
+    {"pais": "Taiwán", "ciudad": "Taipéi", "cultura": "taiwanesa"},
+    {"pais": "Hong Kong", "ciudad": "Hong Kong", "cultura": "cantonesa urbana"},
+    {"pais": "Vietnam", "ciudad": "Hanói", "cultura": "vietnamita"},
+    {"pais": "Tailandia", "ciudad": "Bangkok", "cultura": "tailandesa"},
+    {"pais": "Indonesia", "ciudad": "Yakarta", "cultura": "javanesa"},
+    {"pais": "Filipinas", "ciudad": "Manila", "cultura": "filipina"},
+    {"pais": "Singapur", "ciudad": "Singapur", "cultura": "singapurense"},
+    {"pais": "Malasia", "ciudad": "Kuala Lumpur", "cultura": "malaya"},
+    {"pais": "India", "ciudad": "Bombay", "cultura": "marathi"},
+    {"pais": "India", "ciudad": "Nueva Delhi", "cultura": "norteña india"},
+    {"pais": "India", "ciudad": "Jaipur", "cultura": "rajasthaní"},
+    {"pais": "India", "ciudad": "Bangalore", "cultura": "karnataka"},
+    {"pais": "Pakistán", "ciudad": "Karachi", "cultura": "sindhi urbana"},
+    {"pais": "Bangladés", "ciudad": "Daca", "cultura": "bengalí"},
+    {"pais": "Nepal", "ciudad": "Katmandú", "cultura": "nepalí himalaya"},
+    {"pais": "Sri Lanka", "ciudad": "Colombo", "cultura": "cingalesa"},
+    {"pais": "Irán", "ciudad": "Teherán", "cultura": "persa"},
+    {"pais": "Irak", "ciudad": "Bagdad", "cultura": "árabe mesopotámica"},
+    {"pais": "Arabia Saudita", "ciudad": "Riad", "cultura": "saudí wahabí"},
+    {"pais": "Emiratos Árabes Unidos", "ciudad": "Dubái", "cultura": "emiratí moderna"},
+    {"pais": "Qatar", "ciudad": "Doha", "cultura": "qatarí"},
+    {"pais": "Líbano", "ciudad": "Beirut", "cultura": "libanesa levantina"},
+    {"pais": "Israel", "ciudad": "Tel Aviv", "cultura": "israelí moderna"},
+    {"pais": "Israel", "ciudad": "Jerusalén", "cultura": "religiosa mixta"},
+    {"pais": "Jordania", "ciudad": "Amán", "cultura": "jordana"},
+    {"pais": "Palestina", "ciudad": "Ramala", "cultura": "palestina"},
+    {"pais": "Egipto", "ciudad": "El Cairo", "cultura": "egipcia árabe"},
+    {"pais": "Marruecos", "ciudad": "Marrakech", "cultura": "marroquí bereber"},
+    {"pais": "Marruecos", "ciudad": "Fez", "cultura": "magrebí árabe"},
+    {"pais": "Argelia", "ciudad": "Argel", "cultura": "argelina magrebí"},
+    {"pais": "Túnez", "ciudad": "Túnez", "cultura": "tunecina"},
+    {"pais": "Sudáfrica", "ciudad": "Ciudad del Cabo", "cultura": "sudafricana diversa"},
+    {"pais": "Sudáfrica", "ciudad": "Johannesburgo", "cultura": "jozi urbana"},
+    {"pais": "Nigeria", "ciudad": "Lagos", "cultura": "yoruba urbana"},
+    {"pais": "Kenia", "ciudad": "Nairobi", "cultura": "kikuyu swahili"},
+    {"pais": "Etiopía", "ciudad": "Adís Abeba", "cultura": "amhara"},
+    {"pais": "Ghana", "ciudad": "Acra", "cultura": "ashanti akán"},
+    {"pais": "Senegal", "ciudad": "Dakar", "cultura": "wólof"},
+    {"pais": "Australia", "ciudad": "Sídney", "cultura": "australiana costera"},
+    {"pais": "Australia", "ciudad": "Melbourne", "cultura": "melburnesa"},
+    {"pais": "Nueva Zelanda", "ciudad": "Auckland", "cultura": "kiwi maorí"},
 ]
 
 CLASES_SOCIALES = [
@@ -283,6 +395,23 @@ class Life(BaseModel):
         "salud_mental": 70,
         "dinero": 0,
         "talento": 0,
+        "karma": 0,
+        "fama": 0,
+        "reputacion": 50,
+        "notoriedad_criminal": 0,
+    })
+    flags: Dict[str, Any] = Field(default_factory=lambda: {
+        "en_prision": False,
+        "anios_prision_restantes": 0,
+        "multas_pendientes": 0,
+        "trabajo": None,
+        "salario": 0,
+        "estudios": "ninguno",
+        "en_universidad": False,
+        "coches": [],
+        "artes_marciales": None,
+        "followers": 0,
+        "acciones_este_anio": 0,
     })
     events: List[LifeEvent] = Field(default_factory=list)
     pending_decision: Optional[LifeEvent] = None
@@ -296,6 +425,264 @@ class CreateLifeRequest(BaseModel):
 
 class DecisionRequest(BaseModel):
     option_index: int
+
+
+class ActionRequest(BaseModel):
+    action_id: str
+
+
+# ============================================================
+# ACTIONS (BitLife-style) — each year player can do several
+# ============================================================
+
+# An action returns a list of possible outcomes (each with weight)
+# Outcomes: {texto, stats, emotion, flags_update}
+ACTIONS: List[Dict[str, Any]] = [
+    # ---------- RELACIONES ----------
+    {"id": "hablar_padres", "categoria": "Relaciones", "label": "Hablar con tus padres", "emoji": "💬",
+     "min_age": 3, "cost": 0,
+     "outcomes": [
+         {"w": 6, "texto": "Charlas largas con tus padres. Te sientes escuchado.", "stats": {"felicidad": 4, "salud_mental": 3, "reputacion": 1}, "emotion": "good"},
+         {"w": 3, "texto": "Discuten por tonterías. Te encierras en tu cuarto.", "stats": {"felicidad": -4, "salud_mental": -3}, "emotion": "bad"},
+         {"w": 1, "texto": "Te confiesan un secreto familiar que te cambia la forma de verlos.", "stats": {"inteligencia": 3, "salud_mental": -2}, "emotion": "milestone"},
+     ]},
+    {"id": "pedir_dinero_padres", "categoria": "Relaciones", "label": "Pedir dinero a tus padres", "emoji": "💸",
+     "min_age": 5, "max_age": 28, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Te dan algo de dinero sin problema.", "stats": {"dinero": 200, "felicidad": 3}, "emotion": "good"},
+         {"w": 3, "texto": "Te dan una pequeña mesada.", "stats": {"dinero": 50}, "emotion": "neutral"},
+         {"w": 3, "texto": "Te regañan por pedir dinero sin haberlo ganado.", "stats": {"felicidad": -3, "reputacion": -2}, "emotion": "bad"},
+     ]},
+    {"id": "hacer_amigo", "categoria": "Relaciones", "label": "Intentar hacer un amigo", "emoji": "🤝",
+     "min_age": 5, "cost": 0,
+     "outcomes": [
+         {"w": 5, "texto": "Conoces a alguien que parece sincero. Empiezan a hablar cada día.", "stats": {"felicidad": 5, "salud_mental": 2, "reputacion": 2}, "emotion": "milestone"},
+         {"w": 3, "texto": "Hablas con alguien pero no conectáis mucho.", "stats": {"felicidad": 1}, "emotion": "neutral"},
+         {"w": 2, "texto": "Te rechazan delante de todos. Vergüenza pura.", "stats": {"felicidad": -5, "salud_mental": -3}, "emotion": "bad"},
+     ]},
+    {"id": "ligar", "categoria": "Relaciones", "label": "Intentar ligar", "emoji": "💘",
+     "min_age": 13, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Consigues una cita. Intercambiáis números.", "stats": {"felicidad": 6, "apariencia": 1, "reputacion": 2}, "emotion": "good"},
+         {"w": 3, "texto": "Te rechazan con elegancia. Sobrevives.", "stats": {"felicidad": -2}, "emotion": "neutral"},
+         {"w": 2, "texto": "Haces el ridículo. Tus amigos no te dejarán olvidarlo.", "stats": {"felicidad": -5, "reputacion": -3}, "emotion": "bad"},
+         {"w": 1, "texto": "Empiezas una relación seria.", "stats": {"felicidad": 10, "salud_mental": 4}, "emotion": "milestone"},
+     ]},
+    {"id": "casarse", "categoria": "Relaciones", "label": "Proponer matrimonio", "emoji": "💍",
+     "min_age": 18, "cost": 3000,
+     "outcomes": [
+         {"w": 6, "texto": "Dice que sí. Una boda íntima con familia cercana.", "stats": {"felicidad": 15, "reputacion": 5}, "emotion": "milestone"},
+         {"w": 2, "texto": "Dice que aún no. La relación se enfría.", "stats": {"felicidad": -8, "salud_mental": -4}, "emotion": "bad"},
+     ]},
+
+    # ---------- EDUCACIÓN / TRABAJO ----------
+    {"id": "estudiar_mas", "categoria": "Educación", "label": "Estudiar más fuerte", "emoji": "📚",
+     "min_age": 6, "cost": 0,
+     "outcomes": [
+         {"w": 6, "texto": "Pasas semanas estudiando. Tus notas suben.", "stats": {"inteligencia": 5, "felicidad": -1}, "emotion": "good"},
+         {"w": 3, "texto": "Te esfuerzas pero el profesor no lo valora.", "stats": {"inteligencia": 2, "salud_mental": -2}, "emotion": "neutral"},
+         {"w": 1, "texto": "Burnout académico: lloras encima de un libro.", "stats": {"inteligencia": 3, "salud_mental": -5}, "emotion": "bad"},
+     ]},
+    {"id": "pedir_beca", "categoria": "Educación", "label": "Solicitar una beca", "emoji": "🎓",
+     "min_age": 14, "require_stat": {"inteligencia": 55}, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "¡Te conceden la beca! Matrícula y libros cubiertos.", "stats": {"dinero": 6000, "felicidad": 8, "reputacion": 4}, "emotion": "milestone"},
+         {"w": 5, "texto": "Te la deniegan. Sigue intentándolo.", "stats": {"felicidad": -3}, "emotion": "bad"},
+     ]},
+    {"id": "buscar_empleo", "categoria": "Trabajo", "label": "Buscar empleo", "emoji": "💼",
+     "min_age": 16, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Consigues un trabajo de camarero. Horarios duros, propinas decentes.", "stats": {"dinero": 1200, "felicidad": 2}, "emotion": "good", "flags": {"trabajo": "camarero", "salario": 1200}},
+         {"w": 3, "texto": "Te contratan como dependiente en una tienda.", "stats": {"dinero": 1400}, "emotion": "good", "flags": {"trabajo": "dependiente", "salario": 1400}},
+         {"w": 2, "texto": "Rechazan tu CV en todas partes.", "stats": {"felicidad": -4, "salud_mental": -2}, "emotion": "bad"},
+         {"w": 1, "texto": "Consigues una oferta junior en una oficina.", "stats": {"dinero": 2500, "reputacion": 2}, "emotion": "milestone", "flags": {"trabajo": "administrativo", "salario": 2500}},
+     ]},
+    {"id": "pedir_ascenso", "categoria": "Trabajo", "label": "Pedir ascenso", "emoji": "📈",
+     "min_age": 18, "require_flag": "trabajo", "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Te suben el sueldo. La vida cambia un poco.", "stats": {"dinero": 3000, "felicidad": 6, "reputacion": 3}, "emotion": "milestone", "flags": {"salario_delta": 500}},
+         {"w": 5, "texto": "Te dicen que 'el próximo trimestre'. No te lo crees.", "stats": {"felicidad": -3}, "emotion": "neutral"},
+         {"w": 1, "texto": "Tu jefe se ofende. Te despiden al día siguiente.", "stats": {"felicidad": -8, "dinero": -500}, "emotion": "trauma", "flags": {"trabajo": None, "salario": 0}},
+     ]},
+
+    # ---------- SALUD / DEPORTE ----------
+    {"id": "ir_gym", "categoria": "Salud", "label": "Ir al gimnasio", "emoji": "🏋️",
+     "min_age": 14, "cost": 40,
+     "outcomes": [
+         {"w": 7, "texto": "Sudor, constancia, músculos. Te sientes mejor.", "stats": {"salud": 4, "apariencia": 3, "felicidad": 2}, "emotion": "good"},
+         {"w": 2, "texto": "Te lesionas haciendo peso mal.", "stats": {"salud": -6}, "emotion": "bad"},
+     ]},
+    {"id": "artes_marciales", "categoria": "Salud", "label": "Apuntarte a artes marciales", "emoji": "🥋",
+     "min_age": 7, "cost": 300,
+     "outcomes": [
+         {"w": 5, "texto": "Aprendes los fundamentos del jiu-jitsu. Disciplina y respeto.", "stats": {"salud": 5, "talento": 6, "salud_mental": 3}, "emotion": "milestone", "flags": {"artes_marciales": "jiu-jitsu"}},
+         {"w": 3, "texto": "Empiezas boxeo. Te lo tomas muy en serio.", "stats": {"salud": 6, "talento": 5, "apariencia": 2}, "emotion": "milestone", "flags": {"artes_marciales": "boxeo"}},
+         {"w": 2, "texto": "Karate. Tu sensei cree en ti.", "stats": {"salud": 4, "talento": 4, "salud_mental": 4}, "emotion": "good", "flags": {"artes_marciales": "karate"}},
+     ]},
+    {"id": "meditar", "categoria": "Salud", "label": "Meditar", "emoji": "🧘",
+     "min_age": 10, "cost": 0,
+     "outcomes": [
+         {"w": 8, "texto": "Respiras. El ruido baja un poco.", "stats": {"salud_mental": 5, "felicidad": 2}, "emotion": "good"},
+         {"w": 2, "texto": "No consigues concentrarte y te frustras.", "stats": {"salud_mental": -1}, "emotion": "neutral"},
+     ]},
+    {"id": "ir_medico", "categoria": "Salud", "label": "Ir al médico", "emoji": "🩺",
+     "min_age": 5, "cost": 80,
+     "outcomes": [
+         {"w": 5, "texto": "Chequeo rutinario. Estás bien.", "stats": {"salud": 3, "salud_mental": 2}, "emotion": "neutral"},
+         {"w": 2, "texto": "Te detectan algo a tiempo. Tratamiento exitoso.", "stats": {"salud": 8, "dinero": -500}, "emotion": "milestone"},
+         {"w": 1, "texto": "Mala noticia: algo crónico.", "stats": {"salud": -6, "salud_mental": -4}, "emotion": "trauma"},
+     ]},
+
+    # ---------- COMPRAS ----------
+    {"id": "comprar_coche_usado", "categoria": "Compras", "label": "Comprar coche usado", "emoji": "🚗",
+     "min_age": 18, "cost": 3500,
+     "outcomes": [
+         {"w": 7, "texto": "Un compacto usado. Huele a aire fresco y a independencia.", "stats": {"felicidad": 6, "apariencia": 1}, "emotion": "milestone", "flags": {"coche_add": "compacto usado"}},
+         {"w": 2, "texto": "Te venden un limón. Se avería en una semana.", "stats": {"felicidad": -6, "dinero": -800}, "emotion": "bad"},
+     ]},
+    {"id": "comprar_coche_lujo", "categoria": "Compras", "label": "Comprar coche de lujo", "emoji": "🏎️",
+     "min_age": 25, "cost": 80000,
+     "outcomes": [
+         {"w": 8, "texto": "Un deportivo. Los vecinos miran. Tú finges que no lo notas.", "stats": {"felicidad": 10, "apariencia": 5, "reputacion": 5, "fama": 3}, "emotion": "milestone", "flags": {"coche_add": "deportivo de lujo"}},
+         {"w": 2, "texto": "Tienes el coche pero te arrepientes del gasto.", "stats": {"felicidad": -3, "salud_mental": -3}, "emotion": "bad", "flags": {"coche_add": "deportivo de lujo"}},
+     ]},
+    {"id": "comprar_casa", "categoria": "Compras", "label": "Comprar una casa", "emoji": "🏠",
+     "min_age": 21, "cost": 60000,
+     "outcomes": [
+         {"w": 8, "texto": "Firmas la hipoteca. Las llaves pesan más de lo que parecía.", "stats": {"felicidad": 12, "reputacion": 4}, "emotion": "milestone"},
+         {"w": 2, "texto": "Encuentras humedades tras firmar. Pesadilla burocrática.", "stats": {"felicidad": -4, "dinero": -5000}, "emotion": "bad"},
+     ]},
+    {"id": "adoptar_mascota", "categoria": "Compras", "label": "Adoptar una mascota", "emoji": "🐶",
+     "min_age": 10, "cost": 150,
+     "outcomes": [
+         {"w": 9, "texto": "Un perro rescatado. Te cambia la vida.", "stats": {"felicidad": 10, "salud_mental": 6}, "emotion": "milestone"},
+         {"w": 1, "texto": "Un gato antisocial que te odia pero lo quieres igual.", "stats": {"felicidad": 4}, "emotion": "good"},
+     ]},
+
+    # ---------- CRIMEN ----------
+    {"id": "hurtar_tienda", "categoria": "Crimen", "label": "Hurtar en una tienda", "emoji": "🧤",
+     "min_age": 12, "cost": 0,
+     "outcomes": [
+         {"w": 5, "texto": "Te llevas algo pequeño. Adrenalina pura.", "stats": {"dinero": 80, "karma": -3, "notoriedad_criminal": 3, "felicidad": 2}, "emotion": "neutral"},
+         {"w": 4, "texto": "Te pilla el guardia. Advertencia fuerte. Llaman a tus padres.", "stats": {"reputacion": -5, "karma": -3, "felicidad": -5}, "emotion": "bad"},
+         {"w": 1, "texto": "Te detienen. Multa y fichaje.", "stats": {"dinero": -300, "karma": -5, "notoriedad_criminal": 10, "reputacion": -8}, "emotion": "trauma", "flags": {"multas_add": 300}},
+     ]},
+    {"id": "estafar", "categoria": "Crimen", "label": "Hacer una estafa online", "emoji": "💻",
+     "min_age": 15, "require_stat": {"inteligencia": 55}, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Sacas dinero rápido. Nadie te detecta.", "stats": {"dinero": 2500, "karma": -6, "notoriedad_criminal": 8}, "emotion": "good"},
+         {"w": 4, "texto": "Te rastrean el IP. Te queda una demanda encima.", "stats": {"dinero": -1000, "karma": -6, "notoriedad_criminal": 20, "reputacion": -10}, "emotion": "trauma", "flags": {"multas_add": 2000}},
+         {"w": 2, "texto": "Operación fallida. Cero beneficios, cero rastro.", "stats": {"felicidad": -2}, "emotion": "neutral"},
+     ]},
+    {"id": "robar_coche", "categoria": "Crimen", "label": "Robar un coche", "emoji": "🚘",
+     "min_age": 16, "cost": 0,
+     "outcomes": [
+         {"w": 3, "texto": "Te lo llevas limpio. Lo vendes a un desguace.", "stats": {"dinero": 4000, "karma": -10, "notoriedad_criminal": 18}, "emotion": "good"},
+         {"w": 5, "texto": "La policía te persigue. Te atrapan. Cárcel preventiva.", "stats": {"felicidad": -15, "reputacion": -20, "karma": -10, "notoriedad_criminal": 35}, "emotion": "trauma", "flags": {"prision": 2}},
+         {"w": 2, "texto": "La alarma te delata. Huyes a pie, aterrado.", "stats": {"salud_mental": -6}, "emotion": "bad"},
+     ]},
+    {"id": "unirse_banda", "categoria": "Crimen", "label": "Unirte a una banda", "emoji": "🩸",
+     "min_age": 17, "cost": 0,
+     "outcomes": [
+         {"w": 4, "texto": "Te aceptan. Encargos pequeños al principio. Dinero rápido.", "stats": {"dinero": 3000, "karma": -8, "notoriedad_criminal": 20, "reputacion": -8}, "emotion": "neutral"},
+         {"w": 3, "texto": "Te delatan. Redada. Te llevan esposado.", "stats": {"felicidad": -20, "karma": -10, "notoriedad_criminal": 40, "reputacion": -25}, "emotion": "trauma", "flags": {"prision": 4}},
+         {"w": 2, "texto": "Te hieren en una pelea de territorio.", "stats": {"salud": -25, "salud_mental": -10}, "emotion": "trauma"},
+     ]},
+
+    # ---------- LEGAL ----------
+    {"id": "pagar_multas", "categoria": "Legal", "label": "Pagar multas pendientes", "emoji": "⚖️",
+     "min_age": 18, "require_flag": "multas_pendientes", "cost": 0,
+     "outcomes": [
+         {"w": 10, "texto": "Saldas las multas. Respiras tranquilo.", "stats": {"felicidad": 4, "reputacion": 3}, "emotion": "good", "flags": {"multas_clear": True}},
+     ]},
+    {"id": "abogado", "categoria": "Legal", "label": "Contratar un abogado", "emoji": "👨\u200d⚖️",
+     "min_age": 16, "cost": 1500,
+     "outcomes": [
+         {"w": 6, "texto": "El abogado limpia parte de tus problemas legales.", "stats": {"notoriedad_criminal": -15, "reputacion": 4}, "emotion": "good"},
+         {"w": 4, "texto": "El abogado te lleva el dinero y apenas hace nada.", "stats": {"felicidad": -4}, "emotion": "bad"},
+     ]},
+
+    # ---------- FAMA ----------
+    {"id": "subir_video", "categoria": "Fama", "label": "Subir un vídeo viral", "emoji": "📱",
+     "min_age": 12, "cost": 0,
+     "outcomes": [
+         {"w": 3, "texto": "¡Se hace viral! Miles de seguidores en un día.", "stats": {"fama": 12, "felicidad": 8, "reputacion": 4}, "emotion": "milestone", "flags": {"followers_add": 15000}},
+         {"w": 5, "texto": "Pocas vistas, pocos likes. Mañana será otro día.", "stats": {"fama": 1}, "emotion": "neutral", "flags": {"followers_add": 200}},
+         {"w": 2, "texto": "Cancelación total: un comentario viejo resurge.", "stats": {"fama": -5, "reputacion": -8, "salud_mental": -6}, "emotion": "trauma"},
+     ]},
+    {"id": "streaming", "categoria": "Fama", "label": "Hacer streaming", "emoji": "🎥",
+     "min_age": 13, "cost": 0,
+     "outcomes": [
+         {"w": 6, "texto": "Tres horas frente a cámara. Crecen los suscriptores.", "stats": {"fama": 4, "dinero": 150}, "emotion": "good", "flags": {"followers_add": 500}},
+         {"w": 3, "texto": "Trolls en el chat. Desanimado.", "stats": {"salud_mental": -3, "fama": 1}, "emotion": "bad"},
+         {"w": 1, "texto": "Un clip tuyo explota en redes.", "stats": {"fama": 10, "dinero": 600}, "emotion": "milestone", "flags": {"followers_add": 8000}},
+     ]},
+    {"id": "lanzar_cancion", "categoria": "Fama", "label": "Lanzar una canción", "emoji": "🎵",
+     "min_age": 15, "cost": 500,
+     "outcomes": [
+         {"w": 4, "texto": "Algunos la escuchan. Críticas mixtas.", "stats": {"fama": 3, "talento": 2}, "emotion": "neutral"},
+         {"w": 2, "texto": "¡Hit! Entra en listas locales.", "stats": {"fama": 15, "dinero": 5000, "talento": 5}, "emotion": "milestone", "flags": {"followers_add": 20000}},
+         {"w": 4, "texto": "Nadie la escucha. Silencio vergonzoso.", "stats": {"fama": -2, "felicidad": -3}, "emotion": "bad"},
+     ]},
+]
+
+
+def list_actions_for(life: Life) -> List[Dict[str, Any]]:
+    out = []
+    flags = life.flags or {}
+    in_jail = flags.get("en_prision", False)
+    for a in ACTIONS:
+        if life.age < a.get("min_age", 0):
+            continue
+        if "max_age" in a and life.age > a["max_age"]:
+            continue
+        if a.get("cost", 0) > 0 and life.stats.get("dinero", 0) < a["cost"]:
+            continue
+        if "require_stat" in a:
+            ok = True
+            for k, v in a["require_stat"].items():
+                if life.stats.get(k, 0) < v:
+                    ok = False
+                    break
+            if not ok:
+                continue
+        if "require_flag" in a:
+            rf = a["require_flag"]
+            if rf == "trabajo" and not flags.get("trabajo"):
+                continue
+            if rf == "multas_pendientes" and flags.get("multas_pendientes", 0) <= 0:
+                continue
+        # block most actions if in jail except legal ones
+        if in_jail and a["categoria"] not in ("Legal",):
+            continue
+        out.append({"id": a["id"], "categoria": a["categoria"], "label": a["label"], "emoji": a["emoji"], "cost": a.get("cost", 0)})
+    return out
+
+
+def apply_flags_update(life: Life, flags_update: Dict[str, Any]):
+    f = life.flags or {}
+    if "trabajo" in flags_update:
+        f["trabajo"] = flags_update["trabajo"]
+    if "salario" in flags_update:
+        f["salario"] = flags_update["salario"]
+    if "salario_delta" in flags_update:
+        f["salario"] = f.get("salario", 0) + flags_update["salario_delta"]
+    if "coche_add" in flags_update:
+        lista = f.get("coches", []) or []
+        lista.append(flags_update["coche_add"])
+        f["coches"] = lista
+    if "artes_marciales" in flags_update:
+        f["artes_marciales"] = flags_update["artes_marciales"]
+    if "followers_add" in flags_update:
+        f["followers"] = f.get("followers", 0) + flags_update["followers_add"]
+    if "multas_add" in flags_update:
+        f["multas_pendientes"] = f.get("multas_pendientes", 0) + flags_update["multas_add"]
+    if flags_update.get("multas_clear"):
+        f["multas_pendientes"] = 0
+    if "prision" in flags_update:
+        f["en_prision"] = True
+        f["anios_prision_restantes"] = max(f.get("anios_prision_restantes", 0), flags_update["prision"])
+    life.flags = f
 
 
 # ============================================================
@@ -512,6 +899,25 @@ async def age_up(life_id: str):
     new_age = life.age + 1
     new_year = life.current_year + 1
 
+    # reset per-year counter
+    life.flags["acciones_este_anio"] = 0
+
+    # prison decrement
+    if life.flags.get("en_prision"):
+        life.flags["anios_prision_restantes"] = max(0, life.flags.get("anios_prision_restantes", 0) - 1)
+        if life.flags["anios_prision_restantes"] == 0:
+            life.flags["en_prision"] = False
+            life.events.append(LifeEvent(
+                age=new_age, year=new_year,
+                titulo="Libertad", texto="Sales de prisión. El aire de fuera sabe distinto.",
+                emotion="milestone",
+            ))
+
+    # annual salary income
+    sal = life.flags.get("salario", 0) or 0
+    if sal and not life.flags.get("en_prision"):
+        life.stats["dinero"] = life.stats.get("dinero", 0) + sal
+
     prev_stage = stage_for_age(life.age)
     new_stage = stage_for_age(new_age)
     new_events: List[LifeEvent] = []
@@ -660,6 +1066,59 @@ async def make_decision(life_id: str, req: DecisionRequest):
 async def list_lives():
     docs = await db.lives.find({}, {"_id": 0}).sort("created_at", -1).to_list(50)
     return [Life(**d) for d in docs]
+
+
+@api_router.get("/life/{life_id}/actions")
+async def get_actions(life_id: str):
+    doc = await db.lives.find_one({"id": life_id}, {"_id": 0})
+    if not doc:
+        raise HTTPException(404, "Life not found")
+    life = Life(**doc)
+    if not life.alive:
+        return {"actions": []}
+    return {"actions": list_actions_for(life)}
+
+
+@api_router.post("/life/{life_id}/action", response_model=Life)
+async def do_action(life_id: str, req: ActionRequest):
+    doc = await db.lives.find_one({"id": life_id}, {"_id": 0})
+    if not doc:
+        raise HTTPException(404, "Life not found")
+    life = Life(**doc)
+    if not life.alive:
+        raise HTTPException(400, "Esta vida ya terminó")
+    if life.pending_decision:
+        raise HTTPException(400, "Hay una decisión pendiente")
+    action = next((a for a in ACTIONS if a["id"] == req.action_id), None)
+    if not action:
+        raise HTTPException(404, "Acción no encontrada")
+    # validate availability
+    if list_actions_for(life) and not any(a["id"] == action["id"] for a in list_actions_for(life)):
+        raise HTTPException(400, "Acción no disponible en este momento")
+    # limit actions per year
+    if life.flags.get("acciones_este_anio", 0) >= 4:
+        raise HTTPException(400, "Ya has hecho suficiente este año. Avanza un año.")
+    # pay cost
+    cost = action.get("cost", 0)
+    if cost > 0:
+        life.stats["dinero"] = life.stats.get("dinero", 0) - cost
+    # pick outcome
+    outcomes = action["outcomes"]
+    weights = [o.get("w", 1) for o in outcomes]
+    chosen = random.choices(outcomes, weights=weights, k=1)[0]
+    apply_stats(life.stats, chosen.get("stats", {}))
+    if "flags" in chosen:
+        apply_flags_update(life, chosen["flags"])
+    life.events.append(LifeEvent(
+        age=life.age, year=life.current_year,
+        titulo=f"{action['emoji']} {action['label']}",
+        texto=chosen["texto"],
+        stats_delta=chosen.get("stats", {}),
+        emotion=chosen.get("emotion", "neutral"),
+    ))
+    life.flags["acciones_este_anio"] = life.flags.get("acciones_este_anio", 0) + 1
+    await db.lives.replace_one({"id": life.id}, life.model_dump(mode="json"))
+    return life
 
 
 @api_router.delete("/life/{life_id}")
