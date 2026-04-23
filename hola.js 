@@ -1,0 +1,8 @@
+// ejemplo dentro de tu función
+if(!puedeTrabajar()){
+  // NO mostrar trabajos
+}
+
+if(!puedeRelacionarse()){
+  // NO mostrar relaciones
+}
