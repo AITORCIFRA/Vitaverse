@@ -327,6 +327,54 @@ export default function LifeScreen() {
           </ScrollView>
         </View>
       </Modal>
+
+      {/* Actions Modal */}
+      <Modal visible={showActions} transparent animationType="slide" onRequestClose={() => setShowActions(false)}>
+        <View style={styles.actionsBack}>
+          <View style={styles.actionsSheet} testID="actions-modal">
+            <View style={styles.actionsHeader}>
+              <Text style={styles.modalTitle}>Acciones</Text>
+              <Text style={styles.actionsSubtitle}>
+                {(life.flags?.acciones_este_anio ?? 0)}/4 este año · {life.age} años
+              </Text>
+            </View>
+            {actionsLoading ? (
+              <ActivityIndicator color={theme.colors.accent} style={{ marginVertical: 32 }} />
+            ) : actions.length === 0 ? (
+              <Text style={styles.charLine}>No hay acciones disponibles ahora.</Text>
+            ) : (
+              <ScrollView style={{ maxHeight: 520 }}>
+                {Array.from(new Set(actions.map(a => a.categoria))).map((cat) => (
+                  <View key={cat} style={{ marginBottom: 18 }}>
+                    <Text style={styles.charLabel}>{cat}</Text>
+                    {actions.filter(a => a.categoria === cat).map((a) => (
+                      <TouchableOpacity
+                        key={a.id}
+                        style={styles.actionItem}
+                        onPress={() => runAction(a.id)}
+                        disabled={acting}
+                        testID={`action-${a.id}`}
+                        activeOpacity={0.7}
+                      >
+                        <Text style={styles.actionEmoji}>{a.emoji}</Text>
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.actionLabel}>{a.label}</Text>
+                          {a.cost > 0 && (
+                            <Text style={styles.actionCost}>-${a.cost.toLocaleString("es-ES")}</Text>
+                          )}
+                        </View>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                ))}
+              </ScrollView>
+            )}
+            <TouchableOpacity style={styles.modalClose} onPress={() => setShowActions(false)}>
+              <Text style={styles.modalCloseTxt}>Cerrar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
